@@ -2,16 +2,27 @@
 
 Centralized xfail list for the Nexus test suites, maintained by #wg-nexus-ci-stability.
 
+This repository is **public**. Record only the test id and a generic skip
+reason (for example `skip due to flakiness`). Do not add logs, tracker links,
+or investigation notes.
+
 ## Format
 
-Each `.md` file corresponds to a test suite (e.g. `backend.md`). Tests to mark
-as xfail are listed as H1 headings with the full pytest node-id. The text below
-each heading explains the reason:
+Each `.md` file corresponds to a test suite:
+
+- `backend.md` — pytest node ids
+- `playwright.md` — Playwright UI tests (`spec.ts: test title`)
 
 ```markdown
-# tests/e2e/workflows/test_wait_node.py::test_wait_node_zero_duration_fails
+# tests/e2e/example/test_foo.py::test_bar
 
-orchestration bug: _process_node_result swallows failed-status dicts
+skip due to flakiness
+```
+
+```markdown
+# example.spec.ts: test title as shown in the runner
+
+skip due to flakiness
 ```
 
 ## Usage
